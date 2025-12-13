@@ -7,8 +7,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: godwithme
       POSTGRES_DB: CRUD-DB
-    # ports:
-      # - "5433:5432"  # Port mapping removed - database only accessible within Docker network
+    ports:
+      - "5434:5432"  # Accessible on localhost:5434 for GUI tools
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
@@ -20,6 +20,7 @@ services:
     build: ./form_backend
     container_name: backend
     environment:
+      - NODE_ENV=development
       - DB_HOST=postgres-db 
       - DB_PORT=5432
       - DB_USERNAME=postgres

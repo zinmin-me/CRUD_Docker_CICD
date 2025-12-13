@@ -1,0 +1,4 @@
+npm run migration:generate src/migrations/MigrationName
+npm run migration:run
+
+dcker-compose up -d

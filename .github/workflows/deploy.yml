@@ -1,4 +1,4 @@
-name: Build, Push and Deploy
+name: Build and Push to Docker Hub
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
             echo "❌ Error: DOCKER_PASSWORD secret is not set"
             exit 1
           fi
-          echo "✅ Docker secrets validated"
+          echo "✅ Secrets validated"
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -58,77 +58,3 @@ jobs:
           echo "✅ Successfully built and pushed to Docker Hub:"
           echo "  - ${{ secrets.DOCKER_USERNAME }}/form-frontend:latest"
           echo "  - ${{ secrets.DOCKER_USERNAME }}/form-backend:latest"
-
-  deploy:
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Validate Deployment Secrets
-        run: |
-          if [ -z "${{ secrets.SERVER_IP }}" ]; then
-            echo "⚠️  Warning: SERVER_IP secret is not set. Skipping deployment."
-            exit 0
-          fi
-          if [ -z "${{ secrets.SERVER_USER }}" ]; then
-            echo "⚠️  Warning: SERVER_USER secret is not set. Skipping deployment."
-            exit 0
-          fi
-          if [ -z "${{ secrets.SSH_PRIVATE_KEY }}" ]; then
-            echo "⚠️  Warning: SSH_PRIVATE_KEY secret is not set. Skipping deployment."
-            exit 0
-          fi
-          echo "✅ Deployment secrets validated"
-
-      - name: Copy Configuration Files to Server
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: "docker-compose.prod.yml,nginx/nginx.conf"
-          target: "~/crud-app/"
-          strip_components: 0
-
-      - name: Deploy to Server
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            # Create project directory and nginx directory if they don't exist
-            mkdir -p ~/crud-app/nginx
-            cd ~/crud-app
-
-            # Move nginx.conf to nginx directory
-            if [ -f nginx.conf ]; then
-              mv nginx.conf nginx/nginx.conf
-            fi
-
-            # Login to Docker Hub
-            echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
-
-            # Pull latest images
-            docker pull ${{ secrets.DOCKER_USERNAME }}/form-frontend:latest
-            docker pull ${{ secrets.DOCKER_USERNAME }}/form-backend:latest
-
-            # Stop and remove existing containers
-            DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }} docker-compose -f docker-compose.prod.yml down || true
-
-            # Start services with docker-compose
-            DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }} docker-compose -f docker-compose.prod.yml up -d
-
-            # Clean up unused images
-            docker image prune -f
-
-            # Show running containers
-            docker-compose -f docker-compose.prod.yml ps
-
-      - name: Deployment Summary
-        run: |
-          echo "✅ Deployment completed successfully!"
-          echo "🌐 Application should be available at: http://${{ secrets.SERVER_IP }}"

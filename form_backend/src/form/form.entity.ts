@@ -17,6 +17,12 @@ export class Form {
   @Column()
   email: string;
 
+  @Column()
+  phone: string;
+
+  @Column()
+  address: string;
+
   @Column('text')
   message: string;
 

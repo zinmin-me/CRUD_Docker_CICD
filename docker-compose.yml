@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # (1) Database Service
   postgres-db: 
@@ -9,8 +7,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: godwithme
       POSTGRES_DB: CRUD-DB
-    ports:
-      - "5432:5432"
+    # ports:
+      # - "5433:5432"  # Port mapping removed - database only accessible within Docker network
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:

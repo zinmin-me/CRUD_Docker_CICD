@@ -65,7 +65,7 @@ export default function FormManager() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm('Are you sure you want to delete this form entry?')) {
+    if (!confirm('Are you sure you want to delete this form entries?')) {
       return;
     }
 

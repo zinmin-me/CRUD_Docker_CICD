@@ -21,6 +21,7 @@ import { Form } from './form/form.entity';
         password: configService.get('DB_PASSWORD', 'postgres'),
         database: configService.get('DB_NAME', 'formdb'),
         entities: [Form],
+        // Disable synchronize in production - use migrations instead
         synchronize: configService.get('NODE_ENV') !== 'production',
       }),
       inject: [ConfigService],

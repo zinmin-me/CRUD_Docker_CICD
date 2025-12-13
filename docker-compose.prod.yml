@@ -20,7 +20,7 @@ services:
     image: ${DOCKER_USERNAME}/form-backend:latest
     container_name: backend
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
       - DB_HOST=postgres-db 
       - DB_PORT=5432
       - DB_USERNAME=postgres

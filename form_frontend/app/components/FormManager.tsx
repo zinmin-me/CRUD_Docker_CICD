@@ -8,6 +8,8 @@ export default function FormManager() {
   const [formData, setFormData] = useState<Omit<FormData, 'id' | 'createdAt' | 'updatedAt'>>({
     name: '',
     email: '',
+    phone: '',
+    address: '',
     message: '',
   });
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -45,7 +47,7 @@ export default function FormManager() {
         await formApi.create(formData);
       }
 
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', address: '', message: '' });
       await loadForms();
     } catch (err) {
       setError('Failed to save form. Please try again.');
@@ -59,6 +61,8 @@ export default function FormManager() {
     setFormData({
       name: form.name,
       email: form.email,
+      phone: form.phone,
+      address: form.address,
       message: form.message,
     });
     setEditingId(form.id!);
@@ -83,7 +87,7 @@ export default function FormManager() {
   };
 
   const handleCancel = () => {
-    setFormData({ name: '', email: '', message: '' });
+    setFormData({ name: '', email: '', phone: '', address: '', message: '' });
     setEditingId(null);
   };
 
@@ -130,6 +134,34 @@ export default function FormManager() {
                 id="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                className="w-full px-4 py-2 border border-gray-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-zinc-800 dark:text-zinc-50"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Phone
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                required
+                className="w-full px-4 py-2 border border-gray-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-zinc-800 dark:text-zinc-50"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="address" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Address
+              </label>
+              <input
+                type="text"
+                id="address"
+                value={formData.address}
+                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                 required
                 className="w-full px-4 py-2 border border-gray-300 dark:border-zinc-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-zinc-800 dark:text-zinc-50"
               />
@@ -198,6 +230,8 @@ export default function FormManager() {
                         {form.name}
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-400">{form.email}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Phone: {form.phone}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Address: {form.address}</p>
                     </div>
                     <div className="flex gap-2">
                       <button

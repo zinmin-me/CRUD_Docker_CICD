@@ -6,6 +6,8 @@ export interface FormData {
   id?: number;
   name: string;
   email: string;
+  phone: string;
+  address: string;
   message: string;
   createdAt?: string;
   updatedAt?: string;

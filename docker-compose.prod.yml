@@ -5,7 +5,7 @@ services:
     container_name: postgres-db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: godwithme
+      POSTGRES_PASSWORD: ""
       POSTGRES_DB: CRUD-DB
     # ports:
       # - "5432:5432"  # Port mapping removed - database only accessible within Docker network
@@ -24,7 +24,7 @@ services:
       - DB_HOST=postgres-db 
       - DB_PORT=5432
       - DB_USERNAME=postgres
-      - DB_PASSWORD=godwithme
+      - DB_PASSWORD=
       - DB_NAME=CRUD-DB
       - PORT=3001
       - FRONTEND_URL=http://nginx

@@ -22,7 +22,7 @@ export class Form {
 **Option A: From Local Machine (Recommended)**
 ```bash
 cd form_backend
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:generate AddAddressToForms
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:generate AddAddressToForms
 ```
 
 **Option B: Inside Docker Container**
@@ -51,7 +51,7 @@ Check the file in `src/migrations/`:
 **Option A: From Local Machine**
 ```bash
 cd form_backend
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:run
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:run
 ```
 
 **Option B: Inside Docker Container**
@@ -63,7 +63,7 @@ docker-compose exec api npm run migration:run
 
 ```bash
 # Check migration status
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:show
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:show
 
 # Check table structure
 docker-compose exec postgres-db psql -U postgres -d CRUD-DB -c "\d forms"
@@ -93,7 +93,7 @@ git push origin main
 ### Generate Migration
 ```bash
 # Local (with env vars)
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:generate MigrationName
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:generate MigrationName
 
 # Docker container
 docker-compose exec api npm run migration:generate MigrationName
@@ -104,7 +104,7 @@ docker-compose exec api npm run migration:generate MigrationName
 ### Run Migration
 ```bash
 # Local (with env vars)
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:run
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:run
 
 # Docker container
 docker-compose exec api npm run migration:run
@@ -113,7 +113,7 @@ docker-compose exec api npm run migration:run
 ### Check Status
 ```bash
 # Show pending migrations
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:show
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:show
 
 # View table structure
 docker-compose exec postgres-db psql -U postgres -d CRUD-DB -c "\d forms"
@@ -121,7 +121,7 @@ docker-compose exec postgres-db psql -U postgres -d CRUD-DB -c "\d forms"
 
 ### Revert Last Migration
 ```bash
-DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD=godwithme DB_NAME=CRUD-DB npm run migration:revert
+DB_HOST=localhost DB_PORT=5434 DB_USERNAME=postgres DB_PASSWORD="" DB_NAME=CRUD-DB npm run migration:revert
 ```
 
 ## Common Migration Scenarios
